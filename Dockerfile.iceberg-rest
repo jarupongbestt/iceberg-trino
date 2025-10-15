@@ -1,0 +1,17 @@
+FROM apache/iceberg-rest-fixture:latest
+
+# Switch to root user
+USER root
+
+# Install curl
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+# Download PostgreSQL JDBC driver
+RUN curl -o /usr/lib/iceberg-rest/postgresql.jar https://jdbc.postgresql.org/download/postgresql-42.7.5.jar && \
+    chown iceberg:iceberg /usr/lib/iceberg-rest/postgresql.jar
+
+# Switch back to the original user
+USER iceberg
+
+# Ensure the driver is included in the classpath
+CMD ["java", "-cp", "/usr/lib/iceberg-rest/postgresql.jar:/usr/lib/iceberg-rest/iceberg-rest-adapter.jar", "org.apache.iceberg.rest.RESTCatalogServer"]

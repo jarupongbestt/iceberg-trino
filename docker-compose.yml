@@ -1,0 +1,15 @@
+
+services:
+  trino:
+    image: trinodb/trino:470
+    restart: always
+    ports:
+      - 8080:8080
+    networks:
+      backend:
+    volumes:
+      - ./etc:/etc/trino
+      # - ./logs:/var/trino/data
+
+networks:
+  backend:
